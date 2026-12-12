@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f47732">
+<title>Calisthenics Training</title>
+<style>
+:root{--orange:#f47732;--orange-dark:#df5e1d;--ink:#17212b;--muted:#687582;--paper:#f5f6f7;--card:#fff;--line:#e7e9ec;--green:#21865b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}.app{max-width:1180px;margin:auto;padding:0 18px 100px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+.brand{font-weight:900;font-size:1.15rem;letter-spacing:-.5px}.brand span{color:var(--orange)}
+nav{display:flex;gap:6px;flex-wrap:wrap}.navbtn{padding:10px 13px;border-radius:12px;background:transparent;color:#59636d;font-weight:700}.navbtn.active,.navbtn:hover{background:#fff0e8;color:var(--orange-dark)}
+main{min-height:70vh}.hero{position:relative;overflow:hidden;border-radius:24px;min-height:300px;background:#20262b;color:#fff;display:flex;align-items:end;padding:30px;margin:12px 0 22px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.58}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,17,22,.88),rgba(12,17,22,.18)),linear-gradient(0deg,rgba(12,17,22,.5),transparent 65%)}
+.hero-content{position:relative;z-index:1;max-width:600px}.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:#ffc09d;font-weight:800}.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1;margin:10px 0}.hero p{color:#e5e7e9;max-width:520px}
+.primary{background:var(--orange);color:#fff;padding:13px 18px;border-radius:13px;font-weight:850}.primary:hover{background:var(--orange-dark)}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink);padding:11px 14px;border-radius:12px;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.two{grid-template-columns:repeat(2,1fr)}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 16px #17212b08}.card h3{margin:0 0 8px}.muted{color:var(--muted)}.stat{font-size:2rem;font-weight:900;letter-spacing:-1px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 12px}.section-head h2{margin:0;font-size:1.35rem}.day{border-left:4px solid var(--orange)}.tag{display:inline-block;background:#fff0e8;color:#b64e19;padding:5px 9px;border-radius:99px;font-size:.75rem;font-weight:800}
+.exercise{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}.exercise img{width:110px;height:90px;object-fit:cover;border-radius:12px}.exercise h3{margin:0 0 5px}.exercise p{margin:0;color:var(--muted);font-size:.9rem}
+.progress{height:9px;background:#eceff1;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--orange);border-radius:99px}
+.hidden{display:none!important}.workout-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.setrow{display:flex;align-items:center;gap:10px;margin:9px 0}.setrow input{width:78px;padding:10px;border:1px solid var(--line);border-radius:10px}.setrow label{flex:1;font-weight:700}.timer{font-size:2.4rem;font-weight:900;font-variant-numeric:tabular-nums;text-align:center;margin:8px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.calday{background:#fff;border:1px solid var(--line);border-radius:9px;text-align:center;padding:10px 2px;font-size:.85rem}.calday.done{background:#fff0e8;border-color:#ffc29e;color:#b64e19;font-weight:900}
+.field{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin:7px 0 13px}.notice{background:#fff7f1;border:1px solid #ffddc8;padding:13px;border-radius:13px;color:#80401e}
+footer{padding:28px 0;color:var(--muted);font-size:.8rem;text-align:center}
+@media(max-width:720px){.app{padding:0 12px 90px}header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.hero{min-height:280px;padding:22px}.navbtn{padding:9px 10px;font-size:.82rem}.exercise{grid-template-columns:86px 1fr}.exercise img{width:86px;height:78px}.card{padding:14px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.navbtn{font-size:.78rem;padding:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">CALISTHENICS <span>TRAINING</span></div>
+  <nav aria-label="Hovedmeny">
+    <button class="navbtn active" data-page="dashboard">Oversikt</button>
+    <button class="navbtn" data-page="plan">Treningsplan</button>
+    <button class="navbtn" data-page="exercises">Øvelser</button>
+    <button class="navbtn" data-page="progress">Fremgang</button>
+    <button class="navbtn" data-page="settings">Innstillinger</button>
+  </nav>
+</header>
+
+<main>
+<section id="dashboard" class="page">
+  <div class="hero">
+    <img src="assets/planche.png" alt="Calisthenics-utøver på parallettes">
+    <div class="hero-content">
+      <div class="eyebrow">Bygg styrke. Mestre kroppen.</div>
+      <h1>Din trening.<br>Din progresjon.</h1>
+      <p>Et enkelt treningssystem for å utvikle styrke med egen kroppsvekt – steg for steg.</p>
+      <button class="primary" id="startToday">Start dagens trening</button>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="muted">Fullførte økter</div><div class="stat" id="statSessions">0</div><div class="muted">Totalt registrert</div></div>
+    <div class="card"><div class="muted">Denne uken</div><div class="stat" id="statWeek">0 / 3</div><div class="muted">Mål: tre økter</div></div>
+    <div class="card"><div class="muted">Aktive mål</div><div class="stat" id="statGoals">0</div><div class="muted">Personlige utfordringer</div></div>
+  </div>
+  <div class="section-head"><h2>Denne ukens trening</h2><span class="tag">Nybegynner · uke 1–4</span></div>
+  <div class="grid">
+    <div class="card day"><h3>Mandag</h3><p class="muted">Overkropp og mage</p><span class="tag">Økt A</span></div>
+    <div class="card day"><h3>Onsdag</h3><p class="muted">Bein, sete og mage</p><span class="tag">Økt B</span></div>
+    <div class="card day"><h3>Lørdag</h3><p class="muted">Fullkropp</p><span class="tag">Økt C</span></div>
+  </div>
+  <div class="section-head"><h2>Personlige mål</h2></div>
+  <div class="card" id="goalPreview"><p class="muted">Legg til dine første mål under Fremgang.</p></div>
+</section>
+
+<section id="plan" class="page hidden">
+  <div class="section-head"><h2>Treningsplan</h2><span class="tag">3 dager i uken</span></div>
+  <p class="muted">Start rolig. Prioriter kontrollert teknikk og jevn progresjon. Planen under er en startmal og kan tilpasses etter nivå.</p>
+  <div class="grid">
+    <div class="card"><h3>Mandag · Økt A</h3><p class="muted">Overkropp og mage</p><ul><li>Push-ups mot vegg – 3 × 10</li><li>Scapular push-ups – 2 × 8</li><li>Dead hang – 3 × 15 sek</li><li>Dead bug – 3 × 8 per side</li></ul><button class="primary launch" data-workout="A">Start økt A</button></div>
+    <div class="card"><h3>Onsdag · Økt B</h3><p class="muted">Bein, sete og mage</p><ul><li>Knebøy – 3 × 10</li><li>Bakoverutfall – 2 × 8 per bein</li><li>Glute bridge – 3 × 12</li><li>Planke – 3 × 15 sek</li></ul><button class="primary launch" data-workout="B">Start økt B</button></div>
+    <div class="card"><h3>Lørdag · Økt C</h3><p class="muted">Fullkropp</p><ul><li>Push-ups mot vegg – 3 × 10</li><li>Knebøy – 3 × 12</li><li>Assistert pull-up – 3 × 5</li><li>Dead bug – 2 × 8 per side</li></ul><button class="primary launch" data-workout="C">Start økt C</button></div>
+  </div>
+  <div class="notice" style="margin-top:14px">Programmet er en grunnmal. Øvelser og belastning bør tilpasses dagsform og teknikk. Stopp ved smerte.</div>
+</section>
+
+<section id="exercises" class="page hidden">
+  <div class="section-head"><h2>Øvelsesbibliotek</h2><span class="tag">Kroppsvekt + pull-up-stang</span></div>
+  <div id="exerciseList" class="grid two"></div>
+</section>
+
+<section id="workout" class="page hidden">
+  <div class="workout-top"><div><div class="eyebrow">Treningsmodus</div><h2 id="workoutTitle">Økt A</h2></div><button class="secondary" id="exitWorkout">Avslutt</button></div>
+  <div class="card" style="margin-top:14px">
+    <div class="muted" id="exerciseCount">Øvelse 1 av 4</div>
+    <h2 id="currentExercise">Push-ups mot vegg</h2>
+    <p class="muted" id="currentPrescription">3 sett × 10 repetisjoner</p>
+    <p><a id="videoLink" target="_blank" rel="noopener">Finn demonstrasjonsvideo ↗</a></p>
+    <div id="setInputs"></div>
+    <button class="primary" id="saveSets">Lagre sett og gå videre</button>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Manuell hvileklokke</h3><div class="timer" id="timerDisplay">01:30</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="primary" id="timerStart">Start</button><button class="secondary" id="timerPause">Pause</button><button class="secondary" id="timerReset">Nullstill</button>
+    </div>
+  </div>
+</section>
+
+<section id="progress" class="page hidden">
+  <div class="section-head"><h2>Fremgang</h2><span class="tag">Dine resultater</span></div>
+  <div class="grid">
+    <div class="card"><div class="muted">Økter fullført</div><div class="stat" id="progressSessions">0</div></div>
+    <div class="card"><div class="muted">Personlige mål</div><div class="stat" id="progressGoals">0</div></div>
+    <div class="card"><div class="muted">Treningsdager</div><div class="stat" id="progressDays">0</div></div>
+  </div>
+  <div class="section-head"><h2>Legg til personlig mål</h2></div>
+  <div class="card"><label>Mål, for eksempel 10 push-ups<input class="field" id="goalName" placeholder="Skriv målet ditt"></label><label>Måltall<input class="field" id="goalTarget" type="number" min="1" placeholder="For eksempel 10"></label><button class="primary" id="addGoal">Legg til mål</button><div id="goalsList" style="margin-top:14px"></div></div>
+  <div class="section-head"><h2>Treningshistorikk</h2></div><div class="card" id="historyList"><p class="muted">Ingen økter registrert ennå.</p></div>
+  <div class="section-head"><h2>Kalender</h2></div><div class="card"><div class="calendar" id="calendar"></div></div>
+</section>
+
+<section id="settings" class="page hidden">
+  <div class="section-head"><h2>Innstillinger og data</h2></div>
+  <div class="card">
+    <h3>Sikkerhetskopi</h3><p class="muted">Eksporter treningsdata til en JSON-fil. Importer filen på samme eller en annen enhet for å gjenopprette data.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="exportData">Eksporter data</button><button class="secondary" id="importButton">Importer sikkerhetskopi</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Nullstill data</h3><p class="muted">Dette sletter lokale treningsøkter og mål fra denne nettleseren.</p><button class="secondary" id="resetData">Nullstill all data</button></div>
+  <p class="muted" style="font-size:.85rem;margin-top:18px">Data lagres lokalt i nettleseren. De synkroniseres ikke automatisk mellom enheter. Ta regelmessig sikkerhetskopi.</p>
+</section>
+</main>
+<footer>CALISTHENICS TRAINING · Bygg styrke, ett steg om gangen.</footer>
+</div>
+
+<script>
+const STORE='calisthenics-training-v1';
+const exercises={
+ A:[
+  {name:'Push-ups mot vegg',sets:3,reps:10,video:'wall push up exercise proper form'},
+  {name:'Scapular push-ups',sets:2,reps:8,video:'scapular push up tutorial'},
+  {name:'Dead hang',sets:3,reps:15,unit:'sek',video:'dead hang exercise tutorial'},
+  {name:'Dead bug',sets:3,reps:8,video:'dead bug exercise tutorial'}
+ ],
+ B:[
+  {name:'Knebøy',sets:3,reps:10,video:'bodyweight squat proper form'},
+  {name:'Bakoverutfall',sets:2,reps:8,video:'reverse lunge proper form'},
+  {name:'Glute bridge',sets:3,reps:12,video:'glute bridge exercise tutorial'},
+  {name:'Planke',sets:3,reps:15,unit:'sek',video:'forearm plank proper form'}
+ ],
+ C:[
+  {name:'Push-ups mot vegg',sets:3,reps:10,video:'wall push up exercise proper form'},
+  {name:'Knebøy',sets:3,reps:12,video:'bodyweight squat proper form'},
+  {name:'Assistert pull-up',sets:3,reps:5,video:'assisted pull up beginner tutorial'},
+  {name:'Dead bug',sets:2,reps:8,video:'dead bug exercise tutorial'}
+ ]
+};
+const library=[
+ ['Push-ups mot vegg','Bryst og triceps','3 × 10','assets/pushup.png','wall push up exercise proper form'],
+ ['Push-ups på knær','Bryst og triceps','3 × 8','assets/pushup.png','knee push up proper form'],
+ ['Vanlige push-ups','Bryst og triceps','3 × 8','assets/pushup.png','push up proper form'],
+ ['Dead hang','Rygg og grep','3 × 15 sek','assets/planche.png','dead hang exercise tutorial'],
+ ['Assistert pull-up','Rygg og biceps','3 × 5','assets/planche.png','assisted pull up tutorial'],
+ ['Knebøy','Bein','3 × 10','assets/plank.png','bodyweight squat proper form'],
+ ['Glute bridge','Sete','3 × 12','assets/plank.png','glute bridge exercise tutorial'],
+ ['Planke','Mage','3 × 15 sek','assets/plank.png','plank exercise proper form'],
+ ['Dead bug','Mage','3 × 8 per side','assets/plank.png','dead bug exercise tutorial']
+];
+let data=loadData(),activeWorkout=[],workoutIndex=0,interval=null,seconds=90;
+function loadData(){try{return JSON.parse(localStorage.getItem(STORE))||{sessions:[],goals:[]}}catch(e){return{sessions:[],goals:[]}}}
+function save(){localStorage.setItem(STORE,JSON.stringify(data));renderStats()}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='progress')renderProgress();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function renderStats(){const n=data.sessions.length;document.getElementById('statSessions').textContent=n;document.getElementById('progressSessions').textContent=n;document.getElementById('progressGoals').textContent=data.goals.length;document.getElementById('statGoals').textContent=data.goals.length;const now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));const count=data.sessions.filter(s=>new Date(s.date)>=monday).length;document.getElementById('statWeek').textContent=Math.min(count,3)+' / 3';document.getElementById('progressDays').textContent=new Set(data.sessions.map(s=>s.date.slice(0,10))).size;document.getElementById('goalPreview').innerHTML=data.goals.length?data.goals.slice(0,3).map(g=>`<p><b>${esc(g.name)}</b> · mål ${g.target}</p>`).join(''):'<p class="muted">Legg til dine første mål under Fremgang.</p>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderLibrary(){document.getElementById('exerciseList').innerHTML=library.map(e=>`<div class="card exercise"><img src="${e[3]}" alt=""><div><h3>${e[0]}</h3><p>${e[1]} · ${e[2]}</p><p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[4])}">Se demonstrasjonsvideo ↗</a></p></div></div>`).join('')}
+function startWorkout(which){activeWorkout=exercises[which].map(x=>({...x}));workoutIndex=0;document.getElementById('workoutTitle').textContent='Økt '+which;showPage('workout');renderExercise()}
+function renderExercise(){const e=activeWorkout[workoutIndex];if(!e){finishWorkout();return}document.getElementById('exerciseCount').textContent=`Øvelse ${workoutIndex+1} av ${activeWorkout.length}`;document.getElementById('currentExercise').textContent=e.name;document.getElementById('currentPrescription').textContent=`${e.sets} sett × ${e.reps} ${e.unit||'repetisjoner'}`;document.getElementById('videoLink').href='https://www.youtube.com/results?search_query='+encodeURIComponent(e.video);document.getElementById('setInputs').innerHTML=Array.from({length:e.sets},(_,i)=>`<div class="setrow"><label for="set${i}">Sett ${i+1}</label><input id="set${i}" type="number" min="0" placeholder="${e.reps}"><span class="muted">${e.unit||'reps'}</span></div>`).join('')}
+function finishWorkout(){stopTimer();data.sessions.push({date:new Date().toISOString(),title:document.getElementById('workoutTitle').textContent,sets:activeWorkout});save();alert('Treningsøkten er fullført! Godt jobbet.');showPage('dashboard')}
+document.getElementById('saveSets').addEventListener('click',()=>{const e=activeWorkout[workoutIndex];e.actual=Array.from({length:e.sets},(_,i)=>Number(document.getElementById('set'+i).value||0));workoutIndex++;renderExercise()});
+document.querySelectorAll('.launch').forEach(b=>b.addEventListener('click',()=>startWorkout(b.dataset.workout)));
+document.getElementById('startToday').addEventListener('click',()=>startWorkout(['A','B','C'][(new Date().getDay()===3)?1:(new Date().getDay()===6)?2:0]));
+document.getElementById('exitWorkout').addEventListener('click',()=>{if(confirm('Avslutte økten nå? Registrerte sett i denne økten blir ikke lagret.')){stopTimer();showPage('dashboard')}});
+function updateTimer(){document.getElementById('timerDisplay').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function stopTimer(){if(interval){clearInterval(interval);interval=null}}
+document.getElementById('timerStart').onclick=()=>{if(interval)return;interval=setInterval(()=>{if(seconds>0){seconds--;updateTimer()}else stopTimer()},1000)};
+document.getElementById('timerPause').onclick=stopTimer;
+document.getElementById('timerReset').onclick=()=>{stopTimer();seconds=90;updateTimer()};
+document.getElementById('addGoal').onclick=()=>{const name=document.getElementById('goalName').value.trim(),target=Number(document.getElementById('goalTarget').value);if(!name||target<1){alert('Skriv inn et mål og et måltall.');return}data.goals.push({name,target});document.getElementById('goalName').value='';document.getElementById('goalTarget').value='';save();renderProgress()};
+function renderProgress(){renderStats();document.getElementById('goalsList').innerHTML=data.goals.length?data.goals.map((g,i)=>`<div class="card" style="margin:8px 0"><b>${esc(g.name)}</b><div class="muted">Mål: ${g.target}</div><button class="secondary" onclick="removeGoal(${i})">Fjern mål</button></div>`).join(''):'<p class="muted">Ingen mål lagt til ennå.</p>';document.getElementById('historyList').innerHTML=data.sessions.length?[...data.sessions].reverse().map(s=>`<p><b>${esc(s.title)}</b> · ${new Date(s.date).toLocaleDateString('no-NO')}</p>`).join(''):'<p class="muted">Ingen økter registrert ennå.</p>';renderCalendar()}
+function removeGoal(i){data.goals.splice(i,1);save();renderProgress()}
+function renderCalendar(){const el=document.getElementById('calendar'),names=['Ma','Ti','On','To','Fr','Lø','Sø'];el.innerHTML=names.map(n=>`<div class="calday muted">${n}</div>`).join('');const d=new Date(),first=new Date(d.getFullYear(),d.getMonth(),1),offset=(first.getDay()+6)%7,days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),done=new Set(data.sessions.map(s=>new Date(s.date).toDateString()));for(let i=0;i<offset;i++)el.innerHTML+='<div></div>';for(let n=1;n<=days;n++){const dt=new Date(d.getFullYear(),d.getMonth(),n);el.innerHTML+=`<div class="calday ${done.has(dt.toDateString())?'done':''}">${n}</div>`}}
+document.getElementById('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='calisthenics-training-backup.json';a.click();URL.revokeObjectURL(url)};
+document.getElementById('importButton').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const imported=JSON.parse(await f.text());if(!Array.isArray(imported.sessions)||!Array.isArray(imported.goals))throw Error();data=imported;save();renderProgress();alert('Sikkerhetskopien er importert.')}catch(err){alert('Filen kunne ikke importeres. Kontroller at det er en gyldig sikkerhetskopi.')}e.target.value=''};
+document.getElementById('resetData').onclick=()=>{if(confirm('Er du sikker? Alle lokale treningsdata slettes.')){data={sessions:[],goals:[]};save();renderProgress();alert('Lokale data er nullstilt.')}};
+renderLibrary();renderStats();updateTimer();
+</script>
+</body>
+</html>
