@@ -53,28 +53,30 @@ footer{padding:28px 0;color:var(--muted);font-size:.8rem;text-align:center}
   </div>
   <div class="grid">
     <div class="card"><div class="muted">Fullførte økter</div><div class="stat" id="statSessions">0</div><div class="muted">Totalt registrert</div></div>
-    <div class="card"><div class="muted">Denne uken</div><div class="stat" id="statWeek">0 / 3</div><div class="muted">Mål: tre økter</div></div>
+    <div class="card"><div class="muted">Denne uken</div><div class="stat" id="statWeek">0 / 3</div><div class="muted">Mål: fire økter</div></div>
     <div class="card"><div class="muted">Aktive mål</div><div class="stat" id="statGoals">0</div><div class="muted">Personlige utfordringer</div></div>
   </div>
   <div class="section-head"><h2>Denne ukens trening</h2><span class="tag">Nybegynner · uke 1–4</span></div>
   <div class="grid">
     <div class="card day"><h3>Mandag</h3><p class="muted">Overkropp og mage</p><span class="tag">Økt A</span></div>
     <div class="card day"><h3>Onsdag</h3><p class="muted">Bein, sete og mage</p><span class="tag">Økt B</span></div>
-    <div class="card day"><h3>Lørdag</h3><p class="muted">Fullkropp</p><span class="tag">Økt C</span></div>
+    <div class="card day"><h3>Fredag</h3><p class="muted">Mobilitet, spenst og skadeforebygging</p><span class="tag">Økt D</span></div>
+    <div class="card day"><h3>Søndag</h3><p class="muted">Fullkropp og calisthenics-teknikk</p><span class="tag">Økt C</span></div>
   </div>
   <div class="section-head"><h2>Personlige mål</h2></div>
   <div class="card" id="goalPreview"><p class="muted">Legg til dine første mål under Fremgang.</p></div>
 </section>
 
 <section id="plan" class="page hidden">
-  <div class="section-head"><h2>Treningsplan</h2><span class="tag">3 dager i uken</span></div>
-  <p class="muted">Start rolig. Prioriter kontrollert teknikk og jevn progresjon. Planen under er en startmal og kan tilpasses etter nivå.</p>
-  <div class="grid">
-    <div class="card"><h3>Mandag · Økt A</h3><p class="muted">Overkropp og mage</p><ul><li>Push-ups mot vegg – 3 × 10</li><li>Scapular push-ups – 2 × 8</li><li>Dead hang – 3 × 15 sek</li><li>Dead bug – 3 × 8 per side</li></ul><button class="primary launch" data-workout="A">Start økt A</button></div>
-    <div class="card"><h3>Onsdag · Økt B</h3><p class="muted">Bein, sete og mage</p><ul><li>Knebøy – 3 × 10</li><li>Bakoverutfall – 2 × 8 per bein</li><li>Glute bridge – 3 × 12</li><li>Planke – 3 × 15 sek</li></ul><button class="primary launch" data-workout="B">Start økt B</button></div>
-    <div class="card"><h3>Lørdag · Økt C</h3><p class="muted">Fullkropp</p><ul><li>Push-ups mot vegg – 3 × 10</li><li>Knebøy – 3 × 12</li><li>Assistert pull-up – 3 × 5</li><li>Dead bug – 2 × 8 per side</li></ul><button class="primary launch" data-workout="C">Start økt C</button></div>
+  <div class="section-head"><h2>Treningsplan</h2><span class="tag">4 dager i uken</span></div>
+  <p class="muted">Fire faste økter: tre styrkeøkter og én egen økt for mobilitet, spenst og skadeforebygging. Start kontrollert og prioriter teknikk.</p>
+  <div class="grid two">
+    <div class="card day"><h3>Mandag · Økt A</h3><p class="muted">Overkropp og mage</p><ul><li>Push-ups mot vegg – 3 × 10</li><li>Scapular push-ups – 2 × 8</li><li>Dead hang – 3 × 15 sek</li><li>Dead bug – 3 × 8 per side</li></ul><button class="primary launch" data-workout="A">Start økt A</button></div>
+    <div class="card day"><h3>Onsdag · Økt B</h3><p class="muted">Bein, sete og mage</p><ul><li>Knebøy – 3 × 10</li><li>Bakoverutfall – 2 × 8 per bein</li><li>Glute bridge – 3 × 12</li><li>Planke – 3 × 15 sek</li></ul><button class="primary launch" data-workout="B">Start økt B</button></div>
+    <div class="card day"><h3>Fredag · Økt D</h3><p class="muted">Mobilitet, spenst og skadeforebygging</p><ul><li>Ankelmobilitet – 2 × 10</li><li>Hofteåpner – 2 × 8</li><li>Skuldermobilitet – 2 × 10</li><li>Lette spensthopp – 3 × 5</li><li>Kontrollerte knebøyhopp – 2 × 5</li><li>Skulderbladskontroll – 2 × 10</li><li>Tåhev – 2 × 12</li></ul><button class="primary launch" data-workout="D">Start økt D</button></div>
+    <div class="card day"><h3>Søndag · Økt C</h3><p class="muted">Fullkropp og calisthenics-teknikk</p><ul><li>Push-ups mot vegg – 3 × 10</li><li>Knebøy – 3 × 12</li><li>Assistert pull-up – 3 × 5</li><li>Dead bug – 2 × 8 per side</li></ul><button class="primary launch" data-workout="C">Start økt C</button></div>
   </div>
-  <div class="notice" style="margin-top:14px">Programmet er en grunnmal. Øvelser og belastning bør tilpasses dagsform og teknikk. Stopp ved smerte.</div>
+  <div class="notice" style="margin-top:14px">Fredagsøkten skal være kontrollert, ikke en utmattende styrkeøkt. Gjør spensthopp med lavt volum og myke, stabile landinger. Øk gradvis og stopp ved smerte.</div>
 </section>
 
 <section id="exercises" class="page hidden">
@@ -146,6 +148,15 @@ const exercises={
   {name:'Knebøy',sets:3,reps:12,video:'bodyweight squat proper form'},
   {name:'Assistert pull-up',sets:3,reps:5,video:'assisted pull up beginner tutorial'},
   {name:'Dead bug',sets:2,reps:8,video:'dead bug exercise tutorial'}
+ ],
+ D:[
+  {name:'Ankelmobilitet mot vegg',sets:2,reps:10,video:'ankle mobility knee to wall drill'},
+  {name:'Hofteåpner',sets:2,reps:8,video:'90 90 hip mobility exercise'},
+  {name:'Skuldermobilitet',sets:2,reps:10,video:'shoulder mobility wall slides'},
+  {name:'Lette spensthopp',sets:3,reps:5,video:'beginner low impact pogo jumps landing mechanics'},
+  {name:'Kontrollerte knebøyhopp',sets:2,reps:5,video:'beginner squat jump landing technique'},
+  {name:'Skulderbladskontroll',sets:2,reps:10,video:'scapular push up exercise'},
+  {name:'Tåhev',sets:2,reps:12,video:'standing calf raise exercise'}
  ]
 };
 const library=[
@@ -164,7 +175,7 @@ function loadData(){try{return JSON.parse(localStorage.getItem(STORE))||{session
 function save(){localStorage.setItem(STORE,JSON.stringify(data));renderStats()}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='progress')renderProgress();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function renderStats(){const n=data.sessions.length;document.getElementById('statSessions').textContent=n;document.getElementById('progressSessions').textContent=n;document.getElementById('progressGoals').textContent=data.goals.length;document.getElementById('statGoals').textContent=data.goals.length;const now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));const count=data.sessions.filter(s=>new Date(s.date)>=monday).length;document.getElementById('statWeek').textContent=Math.min(count,3)+' / 3';document.getElementById('progressDays').textContent=new Set(data.sessions.map(s=>s.date.slice(0,10))).size;document.getElementById('goalPreview').innerHTML=data.goals.length?data.goals.slice(0,3).map(g=>`<p><b>${esc(g.name)}</b> · mål ${g.target}</p>`).join(''):'<p class="muted">Legg til dine første mål under Fremgang.</p>'}
+function renderStats(){const n=data.sessions.length;document.getElementById('statSessions').textContent=n;document.getElementById('progressSessions').textContent=n;document.getElementById('progressGoals').textContent=data.goals.length;document.getElementById('statGoals').textContent=data.goals.length;const now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));const count=data.sessions.filter(s=>new Date(s.date)>=monday).length;document.getElementById('statWeek').textContent=Math.min(count,4)+' / 4';document.getElementById('progressDays').textContent=new Set(data.sessions.map(s=>s.date.slice(0,10))).size;document.getElementById('goalPreview').innerHTML=data.goals.length?data.goals.slice(0,3).map(g=>`<p><b>${esc(g.name)}</b> · mål ${g.target}</p>`).join(''):'<p class="muted">Legg til dine første mål under Fremgang.</p>'}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderLibrary(){document.getElementById('exerciseList').innerHTML=library.map(e=>`<div class="card exercise"><img src="${e[3]}" alt=""><div><h3>${e[0]}</h3><p>${e[1]} · ${e[2]}</p><p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[4])}">Se demonstrasjonsvideo ↗</a></p></div></div>`).join('')}
 function startWorkout(which){activeWorkout=exercises[which].map(x=>({...x}));workoutIndex=0;document.getElementById('workoutTitle').textContent='Økt '+which;showPage('workout');renderExercise()}
@@ -172,7 +183,7 @@ function renderExercise(){const e=activeWorkout[workoutIndex];if(!e){finishWorko
 function finishWorkout(){stopTimer();data.sessions.push({date:new Date().toISOString(),title:document.getElementById('workoutTitle').textContent,sets:activeWorkout});save();alert('Treningsøkten er fullført! Godt jobbet.');showPage('dashboard')}
 document.getElementById('saveSets').addEventListener('click',()=>{const e=activeWorkout[workoutIndex];e.actual=Array.from({length:e.sets},(_,i)=>Number(document.getElementById('set'+i).value||0));workoutIndex++;renderExercise()});
 document.querySelectorAll('.launch').forEach(b=>b.addEventListener('click',()=>startWorkout(b.dataset.workout)));
-document.getElementById('startToday').addEventListener('click',()=>startWorkout(['A','B','C'][(new Date().getDay()===3)?1:(new Date().getDay()===6)?2:0]));
+document.getElementById('startToday').addEventListener('click',()=>{const day=new Date().getDay();const key=day===3?'B':day===5?'D':day===0?'C':'A';startWorkout(key)});
 document.getElementById('exitWorkout').addEventListener('click',()=>{if(confirm('Avslutte økten nå? Registrerte sett i denne økten blir ikke lagret.')){stopTimer();showPage('dashboard')}});
 function updateTimer(){document.getElementById('timerDisplay').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
 function stopTimer(){if(interval){clearInterval(interval);interval=null}}
